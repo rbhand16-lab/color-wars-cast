@@ -140,7 +140,15 @@ export function describeUpdate(update: LiveUpdate, state: LiveState): string {
     const opener = pick(OPENERS, update.line);
     const match = update.showScore
       ? `${red} has ${state.score.red}, ${blue} has ${state.score.blue}.`
-      : `It is ${red} against ${blue}.`;
+      : pick(
+          [
+            `It is ${red} against ${blue}.`,
+            `${blue} is hunting ${red} out there.`,
+            `${red} and ${blue} keep trading blows.`,
+            `Eyes on ${red} versus ${blue}.`,
+          ],
+          update.line,
+        );
     const list = facts(update, state);
     const build = (n: number) =>
       `${opener} ${list.slice(0, n).join(" ")} ${match}`;
