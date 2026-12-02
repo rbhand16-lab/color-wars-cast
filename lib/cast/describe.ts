@@ -105,7 +105,9 @@ function facts(update: LiveUpdate, state: LiveState): string[] {
         `${update.bombs} bomb${update.bombs === 1 ? "" : "s"} went off`,
       );
     if (update.flipped > 0)
-      parts.push(`${update.flipped} squares changed color`);
+      parts.push(
+        `${update.flipped} square${update.flipped === 1 ? "" : "s"} changed color`,
+      );
     out.push(`${parts.join(" and ")}.`);
   }
   const { red, blue } = update.gained;
